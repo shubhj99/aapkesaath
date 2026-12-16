@@ -1,0 +1,15 @@
+name = "aapkesaath"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "WORKSHOP"
+class_name = "Workshop"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Workshop", "Registry"]
