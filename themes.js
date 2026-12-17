@@ -9,6 +9,7 @@
     { id: 'family',   en: 'Family responsibilities',     hi: 'परिवार की ज़िम्मेदारियाँ' },
     { id: 'lonely',   en: 'Loneliness',                  hi: 'अकेलापन' },
     { id: 'overthink',en: 'Overthinking',                hi: 'ज़्यादा सोचना' },
+    { id: 'fog',      en: 'Brain fog',                   hi: 'दिमाग़ में धुंध' },
     { id: 'metime',   en: 'Too little time for myself',  hi: 'अपने लिए समय कम' },
     { id: 'health',   en: 'Health worries',              hi: 'सेहत की चिंता' },
     { id: 'irritable',en: 'Irritability',                hi: 'चिड़चिड़ापन' }
@@ -67,10 +68,18 @@
       phrases: ['no friends', 'no one to talk', 'koi nahi', 'koi nhi', 'baat karne wala', 'dost nahi', 'कोई नहीं', 'दोस्त नहीं']
     },
     overthink: {
-      stems: ['overthink', 'over-think', 'ruminat', 'chinta', 'sochta', 'sochti', 'sochte', 'soch', 'dimaag', 'dimag',
-              'चिंता', 'चिन्ता', 'सोच', 'सोचता', 'सोचती', 'दिमाग', 'दिमाग़'],
+      stems: ['overthink', 'over-think', 'ruminat', 'chinta', 'sochta', 'sochti', 'sochte', 'soch',
+              'चिंता', 'चिन्ता', 'सोच', 'सोचता', 'सोचती'],
       phrases: ['over thinking', 'too many thoughts', 'mind racing', 'mind keeps', 'dimag chalta', 'dimaag chalta',
                 'zyada sochna', 'jyada sochna', 'ज़्यादा सोच', 'ज्यादा सोच']
+    },
+    fog: {
+      stems: ['fog', 'foggy', 'forget', 'forgetful', 'distract', 'dhundh', 'dhundhl', 'dhundhla', 'bhool', 'bhul',
+              'भूल', 'धुंध', 'धुंधला', 'धुँध'],
+      phrases: ['brain fog', 'cant focus', "can't focus", 'cant concentrate', "can't concentrate", 'unable to focus', 'hard to focus',
+                'mind blank', 'mind goes blank', 'blank ho', 'focus nahi', 'focus nhi', 'concentrate nahi', 'concentrate nhi',
+                'concentration nahi', 'dhyan nahi', 'dhyan nhi', 'yaad nahi', 'yaad nhi', 'dimaag dhundh', 'dimag dhundh',
+                'sochne mein dikkat', 'ध्यान नहीं', 'फोकस नहीं', 'याद नहीं', 'दिमाग धुंध', 'दिमाग़ में धुंध', 'सोचने में दिक्कत']
     },
     metime: {
       stems: ['me-time', 'metime', 'hobby', 'hobbies'],

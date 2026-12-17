@@ -74,8 +74,9 @@ export class Workshop {
       let body; try { body = JSON.parse(raw); } catch (e) { return json({ ok: false, error: 'bad json' }, 400); }
       const id = typeof body.submissionId === 'string' ? body.submissionId : '';
       if (id.length < 16 || id.length > 64 || !/^[\w-]+$/.test(id)) return json({ ok: false, error: 'bad id' }, 400);
-      const themes = Array.isArray(body.themes) ? [...new Set(body.themes)] : [];
-      if (!themes.length || themes.length > S.MAX_CHOICES || !themes.every(t => S.THEME_IDS.includes(t))) return json({ ok: false, error: 'bad themes' }, 400);
+      if (!Array.isArray(body.themes)) return json({ ok: false, error: 'bad themes' }, 400);
+      const themes = [...new Set(body.themes)];                       // an empty list is a valid check-in: choosing is optional
+      if (themes.length > S.MAX_CHOICES || !themes.every(t => S.THEME_IDS.includes(t))) return json({ ok: false, error: 'bad themes' }, 400);
       const key = 'seen:' + (await sha256b64url(id)).slice(0, 22);   // hash only; the raw id is never stored
       if (await st.get(key)) return json({ ok: true, duplicate: true });
       const state = (await st.get('state')) || { total: 0, counts: {} };
