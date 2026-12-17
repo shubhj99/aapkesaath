@@ -87,6 +87,20 @@ export class Workshop {
       await st.put({ [key]: 1, state });                              // one atomic write
       return json({ ok: true, duplicate: false });
     }
+    if (path === '/game') {
+      const g = (await st.get('game')) || S.newGame(), state = (await st.get('state')) || { total: 0 };
+      const pid = new URL(request.url).searchParams.get('pid') || '';
+      return json(S.gameView(g, Date.now(), /^[\w-]{8,40}$/.test(pid) ? pid : '', state.total || 0));
+    }
+    if (path === '/play' && request.method === 'POST') {
+      const raw = await request.text();
+      if (raw.length > 1024) return json({ ok: false }, 413);
+      let b; try { b = JSON.parse(raw); } catch (e) { return json({ ok: false }, 400); }
+      const g = (await st.get('game')) || S.newGame();
+      const r = S.gameAct(g, String(b.a || ''), b, Date.now());
+      if (r.ok) await st.put('game', g);
+      return json(r, r.ok ? 200 : 400);
+    }
     if (path === '/reset' && request.method === 'POST') {
       if (!meta.demo) return json({ ok: false, error: 'only demo workshops can be reset' }, 403);
       await st.deleteAll(); await st.put('meta', meta);
@@ -183,8 +197,15 @@ export default {
         const view = m[2] === '/projector' ? 'projector' : m[2] === '/poster' ? 'poster' : 'participant';
         return respond(page(view, m[1], await mr.json(), base), 200, 'text/html; charset=utf-8');
       }
-      if ((m = p.match(/^\/api\/w\/([\w-]{20,40})\/(cloud|submit)$/))) {
+      if ((m = p.match(/^\/api\/w\/([\w-]{20,40})\/(cloud|submit|game|play)$/))) {
         const stub = workshop(env, m[1]);
+        if (m[2] === 'game' && request.method === 'GET') { const r = await stub.fetch(new Request('https://do/game' + url.search)); return respond(await r.text(), r.status, 'application/json; charset=utf-8'); }
+        if (m[2] === 'play' && request.method === 'POST') {
+          const raw = await request.text();
+          if (raw.length > 1024) return json({ ok: false }, 413);
+          const r = await stub.fetch(new Request('https://do/play', { method: 'POST', body: raw }));
+          return respond(await r.text(), r.status, 'application/json; charset=utf-8');
+        }
         if (m[2] === 'cloud' && request.method === 'GET') { const r = await get(stub, '/cloud'); return respond(await r.text(), r.status, 'application/json; charset=utf-8'); }
         if (m[2] === 'submit' && request.method === 'POST') {
           const raw = await request.text();
