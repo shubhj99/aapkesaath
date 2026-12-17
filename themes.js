@@ -345,6 +345,11 @@
     cdcSleep: { n: 'CDC: How much sleep do I need?', u: 'https://www.cdc.gov/sleep/features/getting-enough-sleep.html' },
     micro: { n: 'Albulescu et al. 2022, PLOS ONE (micro-breaks review)', u: 'https://pubmed.ncbi.nlm.nih.gov/36044424/' },
     ccFog: { n: 'Cleveland Clinic: Brain fog', u: 'https://my.clevelandclinic.org/health/symptoms/brain-fog' },
+    whoMD: { n: 'WHO: Mental disorders', u: 'https://www.who.int/news-room/fact-sheets/detail/mental-disorders' },
+    whoAnx: { n: 'WHO: Anxiety disorders', u: 'https://who.int/en/news-room/fact-sheets/detail/anxiety-disorders' },
+    whoDep: { n: 'WHO: Depression', u: 'https://www.who.int/News-Room/Fact-Sheets/Detail/Depression' },
+    nhsStressU: { n: 'NHS: Understanding stress', u: 'https://www.nhs.uk/conditions/stress-anxiety-depression/understanding-stress/' },
+    nihAnx: { n: 'NIH News in Health: Understanding anxiety disorders', u: 'https://newsinhealth.nih.gov/2016/03/understanding-anxiety-disorders' },
     tele: { n: 'Government of India: Tele-MANAS', u: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1866498' }
   };
   /* k: 'h' = health-backed ideas from the listed sources; 'p' = practical workplace/life ideas, only partly backed by the sources */
@@ -380,25 +385,63 @@
     motivation: { k: 'h', t: ['List things you enjoy or need to do, and start with the easy ones.', 'Do a small amount each day. Movement helps too.', 'Low mood often lifts in a few days. If it lasts more than about 2 weeks, talk to a doctor.'], s: ['nhsLow', 'whoPA'] },
     skills: { k: 'p', t: ['Break learning into small steps with one slot per week.', 'Learn with a colleague so it is shared.', 'Pick one tool that matters to your work and go deep, not wide.'], s: ['nhsStress'] }
   };
+  var TIPV = {"work": [["📝", "Break it into steps"], ["🗣️", "Talk it out"], ["☕", "Take short breaks"]], "money": [["💬", "Talk about it"], ["💚", "Be kind to yourself"], ["🧾", "Get free advice"]], "sleep": [["🛏️", "Bed only when sleepy"], ["🌙", "Wind down an hour"], ["☕", "No coffee late"], ["🩺", "Still stuck? See a doctor"]], "drained": [["🚶", "Move a little daily"], ["😴", "Protect your sleep"], ["⏸️", "Take mini breaks"], ["🩺", "Weeks of tiredness? Check in"]], "family": [["🙋", "Say what you can take"], ["📋", "Plan the week"], ["💬", "Share how it feels"]], "lonely": [["📱", "Reach out small"], ["🤝", "Join or volunteer"], ["🌱", "It can pass"]], "overthink": [["⏰", "Set a worry time"], ["🧑‍🤝‍🧑", "What would you tell a friend?"], ["🌬️", "Ground and breathe"]], "fog": [["☁️", "It is not a diagnosis"], ["😴", "Sleep, move, eat"], ["🩺", "Lasting? Ask a doctor"]], "metime": [["📅", "Book 15 minutes"], ["🎵", "Start easy"], ["☕", "Own your breaks"]], "health": [["🏃", "Stay active"], ["🩺", "Ask a doctor"], ["📓", "Track worry triggers"]], "irritable": [["🔍", "Spot your triggers"], ["📱", "Keep a calm-down list"], ["🍽️", "Sleep, food, movement"]], "hours": [["📊", "Show specifics"], ["⏹️", "Set a stop time"], ["⏸️", "Take short breaks"]], "switchoff": [["🌙", "Wind-down hour"], ["✅", "Write tomorrow's top 3"], ["📵", "Screens away"]], "jobsec": [["💬", "Do not carry it alone"], ["🎯", "Control what you can"], ["📄", "Keep skills fresh"]], "growth": [["🗓️", "Ask for a career chat"], ["🎯", "Pick one skill"], ["🧭", "Find a guide"]], "boss": [["📝", "Facts, not feelings"], ["✉️", "Get it in writing"], ["🤝", "Ask HR or a peer"]], "politics": [["🧊", "Stay with facts"], ["💬", "Trusted peer first"], ["🛡️", "Raise patterns"]], "recog": [["🏆", "Keep a wins list"], ["🙋", "Ask for feedback"], ["🙏", "Note 3 thanks a day"]], "commute": [["🎧", "Switch off on the way"], ["🏠", "Ask for flexible days"], ["🚶", "Walk part of it"]], "unclear": [["📋", "Priorities in writing"], ["✅", "Confirm expectations"], ["🏢", "Employers should fix it"]], "emi": [["📄", "One-page loan list"], ["📞", "Call your lender early"], ["💬", "Get free money advice"]], "saving": [["🐷", "Start small"], ["🧮", "Monthly budget"], ["💬", "Share your goals"]], "parents": [["👨‍👩‍👧", "Split the care"], ["🙋", "Ask early"], ["🔋", "Protect your energy"]], "marriage": [["⏰", "Regular talk time"], ["👂", "Listen as much"], ["🤝", "A trusted outsider"]], "kids": [["📅", "Plan ahead"], ["🙋", "Share the load"], ["🔋", "Keep a slot for you"]], "city": [["🚶", "One local habit"], ["👥", "Find your people"], ["📞", "Call home"]], "social": [["🧭", "Know your values"], ["🙂", "Short, kind answers"], ["💬", "Talk to someone who gets it"]], "selfdoubt": [["🔄", "Swap harsh thoughts"], ["💛", "Be a friend to yourself"], ["🏆", "List your wins"]], "motivation": [["✅", "Start with easy"], ["📆", "A little each day"], ["🩺", "2+ weeks? Talk to a doctor"]], "skills": [["🧩", "Small steps"], ["👯", "Learn together"], ["🎯", "Go deep on one"]]};
+  var THEME_EMO = {"work": "💼", "money": "💰", "sleep": "😴", "drained": "🔋", "family": "🏠", "lonely": "🫂", "overthink": "🌀", "fog": "☁️", "metime": "🧘", "health": "❤️", "irritable": "🔥", "hours": "⏳", "switchoff": "🔌", "jobsec": "🧱", "growth": "🪜", "boss": "👔", "politics": "🎭", "recog": "⭐", "commute": "🚆", "unclear": "❓", "emi": "🏦", "saving": "🐷", "parents": "👵", "marriage": "💞", "kids": "🎒", "city": "🏙️", "social": "👥", "selfdoubt": "🪞", "motivation": "🚀", "skills": "🤖"};
+  Object.keys(TIPV).forEach(function (k) { TIPS[k].v = TIPV[k]; TIPS[k].e = THEME_EMO[k]; });
+  var EM = { work: '💼', money: '💰', sleep: '🌙', drained: '🔋', family: '🏠', lonely: '🫂', overthink: '🌀', fog: '🌫️', metime: '⏳', health: '❤️‍🩹', irritable: '😤', hours: '⏰', switchoff: '🔌', jobsec: '🧗', growth: '🌱', boss: '🧑‍💼', politics: '🎭', recog: '🏆', commute: '🚆', unclear: '🧭', emi: '🏦', saving: '🐖', parents: '👵', marriage: '💞', kids: '🎒', city: '🏙️', social: '👥', selfdoubt: '🪞', motivation: '🚀', skills: '🤖' };
+  /* one short headline + emoji per tip, in the same order as TIPS[id].t (the long text opens on tap) */
+  var CARDS = {
+    work: [['📝', 'Small steps, short list'], ['🗣️', 'Tell someone you trust'], ['☕', 'Short breaks, some movement']],
+    money: [['🗣️', 'Talk about it'], ['💚', 'Be kind to yourself first'], ['🧾', 'Get free money advice']],
+    sleep: [['🌙', 'Bed only when sleepy'], ['🕯️', 'Wind down for an hour'], ['☕', 'No tea or coffee late'], ['🩺', 'Months of bad sleep? See a doctor']],
+    drained: [['🚶', 'Move a little daily'], ['😴', 'Protect your sleep'], ['⏸️', 'Tiny breaks help'], ['🩺', 'Lasting tiredness? See a doctor']],
+    family: [['🙋', 'Say what you can take on'], ['📅', 'Plan the week together'], ['💬', 'Share how it feels']],
+    lonely: [['📱', 'Keep in touch'], ['🤝', 'Join a group or volunteer'], ['🌱', 'Not your fault, it can pass']],
+    overthink: [['⏰', 'Set a worry time'], ['👯', 'What would you tell a friend?'], ['🌬️', 'Breathe and ground yourself']],
+    fog: [['🌫️', 'Not a diagnosis'], ['🥗', 'Sleep, move, eat, rest'], ['🩺', 'Lasting? Check with a doctor']],
+    metime: [['📆', 'Book 15 minutes for you'], ['🎨', 'Start with easy joys'], ['🧘', 'Use breaks for yourself']],
+    health: [['🏃', 'Be active regularly'], ['🩺', 'Ask a doctor, not the web'], ['📓', 'Note what triggers worry']],
+    irritable: [['🚦', 'Know your warning signs'], ['📲', 'Keep a calm-down list'], ['🍎', 'Check sleep, food, movement']],
+    hours: [['⏱️', 'Take workload to your manager'], ['🛑', 'Set a stop time'], ['☕', 'Short breaks']],
+    switchoff: [['🌅', 'Wind down before bed'], ['✅', "Write tomorrow's top 3"], ['📵', 'Screens away before sleep']],
+    jobsec: [['🗣️', 'Talk to someone you trust'], ['🎯', 'Focus on what you control'], ['📄', 'Update skills, plan money']],
+    growth: [['💬', 'Ask for a career chat'], ['🎯', 'Pick one skill or project'], ['🧭', 'Find a guide ahead of you']],
+    boss: [['📝', 'Facts, not feelings'], ['✉️', 'Confirm in writing'], ['🧑‍🤝‍🧑', 'Trusted colleague or HR']],
+    politics: [['🧾', 'Stick to facts'], ['🤐', 'Skip the gossip'], ['🧑‍💼', 'Raise patterns with HR']],
+    recog: [['🏆', 'Keep a wins list'], ['🙋', 'Ask for feedback'], ['🙏', 'Note 3 good things daily']],
+    commute: [['🎧', 'Switch off with music'], ['🏠', 'Ask for flexible days'], ['👟', 'Walk part of the way']],
+    unclear: [['📋', 'Priorities in writing'], ['✍️', 'Confirm what is expected'], ['🏢', 'Employers should fix gaps']],
+    emi: [['📄', 'List every loan on one page'], ['📞', 'Talk to your lender early'], ['🗣️', 'Free money advice']],
+    saving: [['🐖', 'Small fixed amount'], ['🧮', 'Simple monthly budget'], ['👨‍👩‍👧', 'Share goals']],
+    parents: [['👫', 'Share the care'], ['🙌', 'Ask for help early'], ['🔋', 'Protect your own rest']],
+    marriage: [['🗣️', 'Set a regular talk time'], ['👂', 'Listen as much as you speak'], ['🧑‍🤝‍🧑', 'Someone outside, plus me-time']],
+    kids: [['📅', 'Plan the week ahead'], ['🤝', 'Share the load'], ['🕰️', 'Keep a slot for you']],
+    city: [['🚶', 'One local habit'], ['👥', 'Find people who share an interest'], ['📞', 'Call home']],
+    social: [['🧭', 'What matters to you?'], ['🙂', 'Short, kind answers are enough'], ['🫶', 'Talk to someone who gets it']],
+    selfdoubt: [['🔄', 'Make thoughts realistic'], ['👯', 'Treat yourself like a friend'], ['📜', 'List what you handled well']],
+    motivation: [['📋', 'Start with the easy things'], ['🌱', 'A little each day'], ['🩺', '2+ weeks? Talk to a doctor']],
+    skills: [['🧩', 'Small steps, one slot a week'], ['👥', 'Learn with a colleague'], ['🔧', 'Go deep on one tool']]
+  };
   var TIPS_FOOT = 'General information, not medical advice. If it has felt heavy for more than about 2 weeks, or it affects your daily life, talk to a doctor or counsellor. Tele-MANAS is free and open 24x7: 14416.';
 
   /* ---------- Quiz: myth or fact. Each answer is backed by one of the sources above ---------- */
   var QUIZ = [
-    { id: 'q1', th: 'sleep', s: 'A coffee in the evening is fine if you have trouble sleeping.', a: false, why: 'NHS advises avoiding tea and coffee in the 6 hours before bed if you struggle to sleep.', src: 'nhsSleep' },
-    { id: 'q2', th: 'sleep', s: 'Most adults need at least 7 hours of sleep a night.', a: true, why: 'CDC, quoting the sleep medicine societies, gives 7 or more hours for adults aged 18 to 60.', src: 'cdcSleep' },
-    { id: 'q3', th: 'drained', s: 'Any amount of physical activity is better than none.', a: true, why: 'WHO says some activity is better than none and links it with fewer symptoms of anxiety and depression.', src: 'whoPA' },
-    { id: 'q4', th: 'drained', s: 'WHO classifies burn-out as a medical condition.', a: false, why: 'In ICD-11, WHO calls burn-out an occupational phenomenon, not a medical condition.', src: 'whoBurn' },
-    { id: 'q5', th: 'overthink', s: 'Setting a fixed daily "worry time" can help with anxious thoughts.', a: true, why: 'NHS lists a daily worry time among its self-help ideas for anxiety.', src: 'nhsAnx' },
-    { id: 'q6', th: 'fog', s: 'Brain fog is an official medical diagnosis.', a: false, why: 'Cleveland Clinic says brain fog has no single official definition or diagnosis. It is a group of symptoms.', src: 'ccFog' },
-    { id: 'q7', th: 'work', s: 'Short breaks of 10 minutes or less between tasks reduce tiredness.', a: true, why: 'A 2022 review of 22 studies found a small but real drop in fatigue and a small rise in energy.', src: 'micro' },
-    { id: 'q8', th: 'money', s: 'Talking about money worries with someone you trust can help.', a: true, why: 'NHS Every Mind Matters recommends talking about money issues and getting free advice.', src: 'nhsMoney' },
-    { id: 'q9', th: 'sleep', s: 'For poor sleep, it is better to go to bed only when you feel sleepy than to go early.', a: true, why: 'NHS advice for insomnia is to go to bed only when sleepy and keep the same wake-up time.', src: 'nhsSleep' },
-    { id: 'q10', th: 'lonely', s: 'You can feel lonely even when you are surrounded by people.', a: true, why: 'NHS describes loneliness as feeling alone even in a room of people you know.', src: 'nhsLone' },
+    { id: 'q1', th: 'health', s: 'Mental health problems are rare.', a: false, why: 'WHO says nearly 1 in 7 people in the world live with a mental disorder.', src: 'whoMD' },
+    { id: 'q2', th: 'overthink', s: 'Anxiety disorders are the most common mental disorders in the world.', a: true, why: 'WHO counts about 359 million people with an anxiety disorder in 2021, the most of any mental disorder.', src: 'whoAnx' },
+    { id: 'q3', th: 'motivation', s: 'Depression is just feeling sad for a day or two.', a: false, why: 'WHO describes depression as a depressed mood or loss of interest in activities for long periods of time. It is a mental disorder, not a passing mood.', src: 'whoDep' },
+    { id: 'q4', th: 'overthink', s: 'Anxiety disorders can be treated effectively.', a: true, why: 'WHO says there are highly effective treatments for anxiety disorders.', src: 'whoAnx' },
+    { id: 'q5', th: 'overthink', s: 'Talk therapy like CBT can help people with anxiety.', a: true, why: 'NIH describes CBT as a talk therapy known to be effective for anxiety, though it does not work for everyone.', src: 'nihAnx' },
+    { id: 'q6', th: 'work', s: 'All stress is harmful.', a: false, why: 'NHS notes stress can help you get things done or feel motivated for a while. Long-term stress is the problem.', src: 'nhsStressU' },
+    { id: 'q7', th: 'drained', s: 'WHO classifies burn-out as a medical condition.', a: false, why: 'In ICD-11, WHO calls burn-out an occupational phenomenon, not a medical condition.', src: 'whoBurn' },
+    { id: 'q8', th: 'overthink', s: 'Setting a fixed daily "worry time" can help with anxious thoughts.', a: true, why: 'NHS lists a daily worry time among its self-help ideas for anxiety.', src: 'nhsAnx' },
+    { id: 'q9', th: 'lonely', s: 'Feeling lonely means something is wrong with you.', a: false, why: 'NHS says do not blame yourself for feeling lonely. It is common and it can pass.', src: 'nhsLone' },
+    { id: 'q10', th: 'lonely', s: 'You can feel lonely even when you are surrounded by people.', a: true, why: 'NHS describes loneliness as feeling alone even in a room full of people you know.', src: 'nhsLone' },
     { id: 'q11', th: 'motivation', s: 'If low mood lasts more than about 2 weeks, it is worth talking to a doctor.', a: true, why: 'NHS says low mood that lasts longer than about 2 weeks may be a sign of depression, so talk to a GP.', src: 'nhsLow' },
     { id: 'q12', th: 'work', s: 'Tele-MANAS is a free, 24x7 mental health helpline in India.', a: true, why: 'The Government of India runs it on 14416 (or 1-800-891-4416), in many languages.', src: 'tele' },
-    { id: 'q13', th: 'hours', s: 'WHO says managing stress at work is only the employee\'s job.', a: false, why: 'WHO\'s 2022 guidelines recommend that employers also act on workload, working hours and manager training.', src: 'whoWork' },
-    { id: 'q14', th: 'motivation', s: 'Starting with easy, enjoyable activities can help when your mood is low.', a: true, why: 'NHS suggests listing activities you enjoy or need to do and starting with the easy ones.', src: 'nhsLow' },
-    { id: 'q15', th: 'irritable', s: 'Knowing your warning signs and triggers can make anger feel less sudden.', a: true, why: 'Mind suggests noting what you felt before you got angry, to spot your triggers early.', src: 'mindAnger' }
+    { id: 'q13', th: 'hours', s: 'Looking after mental health at work is only the employee\'s job.', a: false, why: 'WHO\'s 2022 guidelines recommend that employers also act on workload, working hours and manager training.', src: 'whoWork' },
+    { id: 'q14', th: 'motivation', s: 'Starting with small, easy, enjoyable activities can help when your mood is low.', a: true, why: 'NHS suggests listing activities you enjoy or need to do and starting with the easy ones.', src: 'nhsLow' },
+    { id: 'q15', th: 'irritable', s: 'Knowing your warning signs and triggers can make anger feel less sudden.', a: true, why: 'Mind suggests noting what you felt before you got angry, to spot your triggers early.', src: 'mindAnger' },
+    { id: 'q16', th: 'health', s: 'Most people with a mental disorder get effective care.', a: false, why: 'WHO says effective treatment exists, but most people with mental disorders do not have access to it.', src: 'whoMD' }
   ];
 
   /* ---------- Game: shared logic (used by the Node server, the Worker and the demo) ---------- */
@@ -466,8 +509,8 @@
     out.answered = Object.keys(g.ans).length;
     if (g.st === 'open') { out.left = Math.max(0, GAME.DUR - (now - g.t0)); out.mine = pid && g.ans[pid] ? { c: g.ans[pid].c } : null; }
     if (g.st === 'reveal' && q) {
-      var src = SRC[q.src], ok = 0; Object.keys(g.ans).forEach(function (k) { if (g.ans[k].c === q.a) ok++; });
-      out.rev = { a: q.a, why: q.why, src: src, ok: ok, tot: out.answered };
+      var src = SRC[q.src], ok = 0, vf = 0; Object.keys(g.ans).forEach(function (k) { if (g.ans[k].c === q.a) ok++; if (g.ans[k].c) vf++; });
+      out.rev = { a: q.a, why: q.why, src: src, ok: ok, tot: out.answered, vf: vf, vm: out.answered - vf };
       out.mine = pid && g.ans[pid] ? { c: g.ans[pid].c, pts: g.last[pid] || 0 } : null;
     }
     var rows = Object.keys(g.sc).map(function (k) { return { id: k, n: g.sc[k].n, p: g.sc[k].p }; }).sort(function (a, b) { return b.p - a.p; });
@@ -476,7 +519,7 @@
     return out;
   }
 
-  var api = { SHORT: SHORT, TIPS: TIPS, TIPS_FOOT: TIPS_FOOT, SRC: SRC, QUIZ: QUIZ, GAME: GAME, newGame: newGame, gameAct: act, gameView: view,
+  var api = { EM: EM, CARDS: CARDS, SHORT: SHORT, TIPS: TIPS, TIPS_FOOT: TIPS_FOOT, SRC: SRC, QUIZ: QUIZ, GAME: GAME, newGame: newGame, gameAct: act, gameView: view,
                THEMES: THEMES, aggregate: aggregate, NICKNAMES: NICKNAMES, DICT: DICT, normalise: normalise, suggestThemes: suggestThemes,
               THEME_IDS: THEMES.map(function (t) { return t.id; }),
               MIN_TOTAL: 1, MIN_PER_THEME: 1, MAX_CHOICES: 3,
