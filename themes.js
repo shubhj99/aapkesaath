@@ -425,27 +425,55 @@
   var TIPS_FOOT = 'General information, not medical advice. If it has felt heavy for more than about 2 weeks, or it affects your daily life, talk to a doctor or counsellor. Tele-MANAS is free and open 24x7: 14416.';
 
   /* ---------- Quiz: myth or fact. Each answer is backed by one of the sources above ---------- */
+  var QUIZ_ROUNDS = [{"n": "The minds behind the movies", "e": "\ud83c\udfac"}, {"n": "Your brain does some weird things", "e": "\ud83e\udde0"}, {"n": "Corporate life and the psychology of work", "e": "\ud83d\udcbc"}, {"n": "Mental health facts that might surprise you", "e": "\ud83d\udca1"}, {"n": "Bonus and closing", "e": "\ud83c\udfaf"}];
   var QUIZ = [
-    { id: 'q1', th: 'health', s: 'Mental health problems are rare.', a: false, why: 'WHO says nearly 1 in 7 people in the world live with a mental disorder.', src: 'whoMD' },
-    { id: 'q2', th: 'overthink', s: 'Anxiety disorders are the most common mental disorders in the world.', a: true, why: 'WHO counts about 359 million people with an anxiety disorder in 2021, the most of any mental disorder.', src: 'whoAnx' },
-    { id: 'q3', th: 'motivation', s: 'Depression is just feeling sad for a day or two.', a: false, why: 'WHO describes depression as a depressed mood or loss of interest in activities for long periods of time. It is a mental disorder, not a passing mood.', src: 'whoDep' },
-    { id: 'q4', th: 'overthink', s: 'Anxiety disorders can be treated effectively.', a: true, why: 'WHO says there are highly effective treatments for anxiety disorders.', src: 'whoAnx' },
-    { id: 'q5', th: 'overthink', s: 'Talk therapy like CBT can help people with anxiety.', a: true, why: 'NIH describes CBT as a talk therapy known to be effective for anxiety, though it does not work for everyone.', src: 'nihAnx' },
-    { id: 'q6', th: 'work', s: 'All stress is harmful.', a: false, why: 'NHS notes stress can help you get things done or feel motivated for a while. Long-term stress is the problem.', src: 'nhsStressU' },
-    { id: 'q7', th: 'drained', s: 'WHO classifies burn-out as a medical condition.', a: false, why: 'In ICD-11, WHO calls burn-out an occupational phenomenon, not a medical condition.', src: 'whoBurn' },
-    { id: 'q8', th: 'overthink', s: 'Setting a fixed daily "worry time" can help with anxious thoughts.', a: true, why: 'NHS lists a daily worry time among its self-help ideas for anxiety.', src: 'nhsAnx' },
-    { id: 'q9', th: 'lonely', s: 'Feeling lonely means something is wrong with you.', a: false, why: 'NHS says do not blame yourself for feeling lonely. It is common and it can pass.', src: 'nhsLone' },
-    { id: 'q10', th: 'lonely', s: 'You can feel lonely even when you are surrounded by people.', a: true, why: 'NHS describes loneliness as feeling alone even in a room full of people you know.', src: 'nhsLone' },
-    { id: 'q11', th: 'motivation', s: 'If low mood lasts more than about 2 weeks, it is worth talking to a doctor.', a: true, why: 'NHS says low mood that lasts longer than about 2 weeks may be a sign of depression, so talk to a GP.', src: 'nhsLow' },
-    { id: 'q12', th: 'work', s: 'Tele-MANAS is a free, 24x7 mental health helpline in India.', a: true, why: 'The Government of India runs it on 14416 (or 1-800-891-4416), in many languages.', src: 'tele' },
-    { id: 'q13', th: 'hours', s: 'Looking after mental health at work is only the employee\'s job.', a: false, why: 'WHO\'s 2022 guidelines recommend that employers also act on workload, working hours and manager training.', src: 'whoWork' },
-    { id: 'q14', th: 'motivation', s: 'Starting with small, easy, enjoyable activities can help when your mood is low.', a: true, why: 'NHS suggests listing activities you enjoy or need to do and starting with the easy ones.', src: 'nhsLow' },
-    { id: 'q15', th: 'irritable', s: 'Knowing your warning signs and triggers can make anger feel less sudden.', a: true, why: 'Mind suggests noting what you felt before you got angry, to spot your triggers early.', src: 'mindAnger' },
-    { id: 'q16', th: 'health', s: 'Most people with a mental disorder get effective care.', a: false, why: 'WHO says effective treatment exists, but most people with mental disorders do not have access to it.', src: 'whoMD' }
+    { id: 'q1', r: 1, s: "The psychological term gaslighting originated from which of these?", o: ["A scientific experiment", "A play adapted into films"], a: 1, why: "Patrick Hamilton's 1938 play Gas Light inspired the 1944 film from which the psychological expression evolved.", src: "Taylor & Francis (tandfonline.com)" },
+    { id: 'q2', r: 1, s: "Which Jim Carrey film inspired the name of a documented type of delusion?", o: ["The Truman Show", "Eternal Sunshine of the Spotless Mind"], a: 0, why: "The Truman Show delusion describes a belief that one's life is being staged or broadcast. It is a described delusional theme rather than a standalone diagnosis.", src: "APA Dictionary of Psychology" },
+    { id: 'q3', r: 1, s: "In January 2024, which fictional character's innocent social media question about how everyone was doing triggered a massive conversation about emotional well-being?", o: ["SpongeBob", "Elmo"], a: 1, why: "A children's puppet asking people how they were feeling became an unexpected outlet for people discussing loneliness, exhaustion and distress.", src: "The Washington Post" },
+    { id: 'q4', r: 1, s: "Did Pixar consult actual psychologists while developing Inside Out?", o: ["Yes", "No"], a: 0, why: "UC Berkeley psychology professor Dacher Keltner advised Pixar on Inside Out, Soul and Inside Out 2.", src: "Berkeley News" },
+    { id: 'q5', r: 1, s: "In Inside Out 2, what does the French word ennui represent?", o: ["Boredom", "Embarrassment"], a: 0, why: "Ennui describes a feeling of listlessness or dissatisfaction, and Pixar portrays it as part of teenage emotional life.", src: "Pixar Animation Studios" },
+    { id: 'q6', r: 1, s: "During his 2022 mental health break, how long did Virat Kohli say he went without touching a cricket bat?", o: ["One week", "One month"], a: 1, why: "Kohli's experience reminds us that even exceptionally accomplished performers can need time away from their profession.", src: "ICC" },
+    { id: 'q7', r: 1, s: "Which actress established a mental health foundation in 2015 following her own experience with depression?", o: ["Anushka Sharma", "Deepika Padukone"], a: 1, why: "Her LiveLoveLaugh Foundation works to improve mental health awareness and access to support.", src: "LiveLoveLaugh Foundation" },
+    { id: 'q8', r: 1, s: "The condition portrayed by Rani Mukerji in Hichki, Tourette syndrome, is primarily classified as what?", o: ["A neurological condition", "An anxiety disorder"], a: 0, why: "Tourette syndrome involves involuntary movements or sounds called tics." },
+    { id: 'q9', r: 1, s: "What was Alia Bhatt's profession in Dear Zindagi?", o: ["Cinematographer", "Journalist"], a: 0, why: "Kaira is portrayed as a talented creative professional who also struggles emotionally.", src: "Hope Productions" },
+    { id: 'q10', r: 1, s: "Which athlete brought the term twisties into mainstream conversation during the Tokyo Olympics?", o: ["Naomi Osaka", "Simone Biles"], a: 1, why: "The twisties involve a gymnast losing their usual spatial awareness during movements, creating a serious safety concern.", src: "olympics.com" },
+    { id: 'q11', r: 2, s: "What do psychologists call a song that gets stuck in your head and plays repeatedly?", o: ["Earworm", "Sound loop"], a: 0, why: "Researchers formally describe this as involuntary musical imagery.", src: "apa.org" },
+    { id: 'q12', r: 2, s: "Which chemical associated with the brain's reward system can be released when listening to intensely pleasurable music?", o: ["Melatonin", "Dopamine"], a: 1, why: "Researchers have observed dopamine release during both the anticipation and peak experience of pleasurable music.", src: "PubMed" },
+    { id: 'q13', r: 2, s: "According to research, can listening to sad music sometimes produce genuinely pleasurable feelings?", o: ["No", "Yes"], a: 1, why: "Sad music can be comforting, aesthetically enjoyable or emotionally meaningful to some listeners.", src: "PubMed Central" },
+    { id: 'q14', r: 2, s: "The term parasocial relationship, describing a perceived bond with a celebrity, dates back to which period?", o: ["The 1950s", "The 1990s"], a: 0, why: "The concept was introduced in 1956 to understand audiences' perceived relationships with television personalities, decades before Instagram existed.", src: "Oxford Academic" },
+    { id: 'q15', r: 2, s: "You feel your phone vibrating in your pocket, but there is no notification. Is this a phenomenon documented in psychological research?", o: ["No", "Yes"], a: 1, why: "Phantom vibration syndrome has even been studied among medical students in India. Experiencing it occasionally does not itself establish a mental illness.", src: "PubMed" },
+    { id: 'q16', r: 2, s: "You spill tea on your shirt and assume everyone in the office has noticed. Which psychological effect explains this tendency?", o: ["Spotlight effect", "Halo effect"], a: 0, why: "We tend to overestimate how much other people notice our appearance and mistakes.", src: "PubMed" },
+    { id: 'q17', r: 2, s: "Why might people value a slightly imperfect piece of furniture they assembled themselves more than an identical ready-made product?", o: ["Placebo effect", "IKEA effect"], a: 1, why: "Research using IKEA furniture, origami and LEGO demonstrated how successful personal effort can increase our valuation of an object.", src: "ScienceDirect" },
+    { id: 'q18', r: 2, s: "When you listen to an old school-time song and feel connected to your past, which emotion are you most likely experiencing?", o: ["Nostalgia", "D\u00e9j\u00e0 vu"], a: 0, why: "Nostalgia can strengthen feelings of social connection and continuity with our past.", src: "PubMed" },
+    { id: 'q19', r: 2, s: "Which phrase was selected as Oxford's Word of the Year for 2024?", o: ["Brain rot", "Doomscrolling"], a: 0, why: "The expression reflects concerns about excessive consumption of low-quality online content. It is not a clinical diagnosis.", src: "Oxford University Press" },
+    { id: 'q20', r: 2, s: "Which phrase subsequently became Oxford's Word of the Year for 2025?", o: ["Aura farming", "Rage bait"], a: 1, why: "It describes online content deliberately designed to provoke anger and generate engagement.", src: "Oxford University Press" },
+    { id: 'q21', r: 3, s: "The term impostor phenomenon, describing the feeling of being undeserving of one's success, was introduced in which period?", o: ["After 2000", "In the 1970s"], a: 1, why: "Psychologists Pauline Clance and Suzanne Imes introduced the impostor phenomenon in 1978. LinkedIn did not invent it!", src: "APA Dictionary of Psychology" },
+    { id: 'q22', r: 3, s: "How does the WHO officially classify burnout?", o: ["An occupational phenomenon", "A medical condition in its own right"], a: 0, why: "WHO specifically connects burnout with prolonged workplace stress that has not been effectively managed.", src: "who.int" },
+    { id: 'q23', r: 3, s: "Google's famous Project Aristotle identified which factor as particularly important for effective teams?", o: ["The individual intelligence of team members", "Psychological safety"], a: 1, why: "Teams perform better when members feel comfortable raising concerns, asking questions and admitting mistakes." },
+    { id: 'q24', r: 3, s: "In experiments involving public speaking and karaoke, which approach helped participants perform better?", o: ["Reinterpreting nervousness as excitement", "Trying to calm themselves down"], a: 0, why: "Alison Wood Brooks found that reframing pre-performance anxiety as excitement could improve performance in certain experimental tasks.", src: "PubMed" },
+    { id: 'q25', r: 3, s: "After a sleepless night, are people generally more or less emotionally reactive to negative experiences?", o: ["Less reactive", "More reactive"], a: 1, why: "Sleep deprivation can impair the brain's regulation of emotional responses.", src: "Walker Lab, UC Berkeley" },
+    { id: 'q26', r: 3, s: "Can the caffeine in your evening chai or coffee increase anxiety in some people?", o: ["Yes", "No"], a: 0, why: "Caffeine can increase feelings of anxiety and interfere with sleep, although sensitivity varies between individuals.", src: "cdc.gov" },
+    { id: 'q27', r: 3, s: "Is experiencing some stress before an important presentation necessarily harmful?", o: ["Yes", "No"], a: 1, why: "Manageable short-term stress can sometimes help us prepare and respond to challenges.", src: "who.int" },
+    { id: 'q28', r: 3, s: "A colleague performs exceptionally well but believes their success is only due to luck. Which concept better describes this?", o: ["Impostor phenomenon", "Perfectionism"], a: 0, why: "People may attribute achievements to luck even when they have substantial evidence of their competence." },
+    { id: 'q29', r: 3, s: "When assessing gaming disorder, which factor is more important than simply counting hours spent gaming?", o: ["Whether someone plays competitively", "Whether gaming disrupts their daily functioning"], a: 1, why: "WHO's gaming disorder criteria focus on impaired control and significant negative consequences.", src: "who.int" },
+    { id: 'q30', r: 3, s: "The supposedly most depressing day of the year, called Blue Monday, originally emerged from what?", o: ["A travel company's publicity campaign", "A psychiatric research study"], a: 0, why: "Blue Monday originated as a publicity exercise intended to encourage holiday bookings. There is no scientifically established annual day when everyone is most depressed.", src: "rte.ie" },
+    { id: 'q31', r: 4, s: "Can putting difficult feelings into words change the brain's response to emotional stimuli?", o: ["Yes", "No"], a: 0, why: "Research into affect labelling suggests naming emotions can influence activity in brain regions associated with emotional responses.", src: "PubMed" },
+    { id: 'q32', r: 4, s: "How many primary emotions are represented in Robert Plutchik's original Wheel of Emotions model?", o: ["Six", "Eight"], a: 1, why: "Plutchik's model includes joy, trust, fear, surprise, sadness, disgust, anger and anticipation.", src: "BMJ Open" },
+    { id: 'q33', r: 4, s: "According to WHO estimates, approximately how many people worldwide experience loneliness?", o: ["One in 20", "One in six"], a: 1, why: "Loneliness affects approximately 16% of the global population, according to WHO estimates.", src: "who.int" },
+    { id: 'q34', r: 4, s: "Is it psychologically possible to experience happiness and sadness at the same time?", o: ["Yes", "No"], a: 0, why: "Graduation, farewell parties and weddings are familiar examples of experiences that may evoke mixed emotions.", src: "PubMed" },
+    { id: 'q35', r: 4, s: "When someone regularly experiences headaches and muscle tension, can psychological stress sometimes be a contributing factor?", o: ["No, stress only produces emotional symptoms", "Yes, stress can also affect the body"], a: 1, why: "Stress affects both mind and body. Persistent physical symptoms deserve appropriate medical assessment." },
+    { id: 'q36', r: 4, s: "Can regular physical activity help reduce symptoms of anxiety and depression?", o: ["Yes", "No"], a: 0, why: "Physical activity supports mental well-being alongside other forms of care where needed.", src: "who.int" },
+    { id: 'q37', r: 4, s: "When is World Mental Health Day observed?", o: ["10 October", "10 September"], a: 0, why: "The day promotes global mental health awareness and action.", src: "who.int" },
+    { id: 'q38', r: 4, s: "Which of these better distinguishes clinical depression from ordinary sadness?", o: ["How visibly upset someone appears", "Persistence of symptoms and impact on daily life"], a: 1, why: "Depression can affect interest, energy, thinking, sleep and functioning. Outward appearance alone cannot establish someone's mental state." },
+    { id: 'q39', r: 4, s: "What is the number for India's national mental health support service, Tele-MANAS?", o: ["14416", "1098"], a: 0, why: "Tele-MANAS offers free, round-the-clock mental health support in India and was launched on World Mental Health Day in 2022.", src: "pib.gov.in" },
+    { id: 'q40', r: 4, s: "Which of these is generally a better first response when a colleague opens up about emotional struggles?", o: ["Immediately offering solutions", "Listening and asking what support they need"], a: 1, why: "Sometimes people need to feel heard before they are ready to discuss possible solutions." },
+    { id: 'q41', r: 5, s: "Bonus tie-breaker: Which organisation employs a Chief Happiness Officer in the popular American series The Office?", o: ["Dunder Mifflin", "Neither: the company has a self-appointed Assistant to the Regional Manager"], a: 1, why: "A lighthearted trick question. Does employee well-being need fancy designations, or everyday supportive behaviour?" },
+    { id: 'q42', r: 5, poll: true, s: "Closing question (not scored): When someone asks how you are feeling, how often do you give them a more specific answer than \"fine\", \"good\" or \"tired\"?", o: ["Quite often", "Almost never"], a: 0, why: "Naming a feeling more precisely is a skill, and the Wheel of Emotions can help. Scan the QR code to share what has been hard for you lately, anonymously, see how many others feel the same, and download the Wheel. This part is voluntary." }
   ];
 
+
   /* ---------- Game: shared logic (used by the Node server, the Worker and the demo) ---------- */
-  var GAME = { ROUNDS: 8, XP_CHECKIN: 10, XP_TIP: 5, XP_RIGHT: 10,
+  var GAME = { SECONDS: 30, XP_CHECKIN: 10, XP_TIP: 5, XP_RIGHT: 10,
     LEVELS: [0, 60, 150, 300, 500, 800, 1200], NAMES: ['Warming up', 'Opening up', 'Good company', 'Steady circle', 'Strong circle', 'Safe space', 'Safe space+'] };
   var BADGES = [
     { id: 'b1', n: 'First voices', d: '3 check-ins', f: function (x) { return x.total >= 3; } },
@@ -454,21 +482,25 @@
     { id: 'b4', n: 'Quiz crew', d: '5 right answers', f: function (x) { return x.right >= 5; } },
     { id: 'b5', n: 'Level 3', d: 'Good company', f: function (x) { return x.level >= 2; } }
   ];
-  function newGame() { return { st: 'idle', q: -1, order: [], pick: null, score: 0, tips: 0, tk: [], right: 0 }; }
+  function newGame() { return { st: 'idle', q: -1, order: [], pick: null, score: 0, tips: 0, tk: [], right: 0, r: 0, fl: false, t: 0 }; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var PID_RE = /^[\w-]{8,40}$/;
   /* The quiz is played on the projector only: the group decides, the host taps FACT or MYTH on the big screen. */
-  function act(g, a, p) {
+  function act(g, a, p, now) {
     p = p || {};
-    if (a === 'start') { g.order = shuffle(QUIZ.map(function (_, i) { return i; })).slice(0, GAME.ROUNDS); g.q = 0; g.st = 'open'; g.pick = null; g.score = 0; return { ok: true }; }
+    if (a === 'start') {
+      var r = parseInt(p.r, 10); if (!(r >= 1 && r <= QUIZ_ROUNDS.length)) r = 1;
+      g.r = r; g.order = []; QUIZ.forEach(function (q, i) { if (q.r === r) g.order.push(i); });
+      g.q = 0; g.st = 'open'; g.pick = null; g.score = 0; g.fl = Math.random() < 0.5; g.t = now || Date.now(); return { ok: true };
+    }
     if (a === 'pick') {
-      if (g.st !== 'open' || typeof p.c !== 'boolean') return { ok: false, error: 'closed' };
+      if (g.st !== 'open' || (p.c !== 0 && p.c !== 1)) return { ok: false, error: 'closed' };
       var q = QUIZ[g.order[g.q]]; g.pick = p.c; g.st = 'reveal';
-      if (p.c === q.a) { g.score += 1; g.right += 1; }
+      if (!q.poll && p.c === q.a) { g.score += 1; g.right += 1; }
       return { ok: true };
     }
     if (a === 'next') {
-      if (g.st === 'reveal') { if (g.q + 1 < g.order.length) { g.q += 1; g.st = 'open'; g.pick = null; } else g.st = 'done'; }
+      if (g.st === 'reveal') { if (g.q + 1 < g.order.length) { g.q += 1; g.st = 'open'; g.pick = null; g.fl = Math.random() < 0.5; g.t = now || Date.now(); } else g.st = 'done'; }
       return { ok: true };
     }
     if (a === 'end') { g.st = 'idle'; g.q = -1; g.pick = null; return { ok: true }; }
@@ -488,14 +520,19 @@
     var out = { st: g.st, xp: xp, level: lv + 1, name: GAME.NAMES[lv], lo: lo, hi: hi || null,
       badges: BADGES.map(function (b) { return { n: b.n, d: b.d, on: b.f(ctx) }; }) };
     if (g.st === 'idle') return out;
-    out.q = g.q + 1; out.of = g.order.length; out.score = g.score;
+    out.r = g.r; out.rname = QUIZ_ROUNDS[g.r - 1].n; out.re = QUIZ_ROUNDS[g.r - 1].e; out.rounds = QUIZ_ROUNDS.length;
+    out.q = g.q + 1; out.of = g.order.length; out.score = g.score; out.total = g.right;
     var q = QUIZ[g.order[g.q]];
-    if (q && g.st !== 'done') { out.s = q.s; out.th = q.th; }
-    if (g.st === 'reveal' && q) out.rev = { a: q.a, pick: g.pick, ok: g.pick === q.a, why: q.why, src: SRC[q.src] };
+    if (q && g.st !== 'done') {
+      var ix = g.fl ? [1, 0] : [0, 1];
+      out.s = q.s; out.poll = !!q.poll; out.o = ix.map(function (i, k) { return { k: 'AB'.charAt(k), t: q.o[i], i: i }; });
+      out.left = Math.max(0, GAME.SECONDS - Math.floor(((now || Date.now()) - g.t) / 1000));
+    }
+    if (g.st === 'reveal' && q) out.rev = { a: q.a, pick: g.pick, ok: !q.poll && g.pick === q.a, poll: !!q.poll, why: q.why, src: q.src || '' };
     return out;
   }
 
-  var api = { EM: EM, CARDS: CARDS, SHORT: SHORT, TIPS: TIPS, TIPS_FOOT: TIPS_FOOT, SRC: SRC, QUIZ: QUIZ, GAME: GAME, newGame: newGame, gameAct: act, gameView: view,
+  var api = { EM: EM, CARDS: CARDS, SHORT: SHORT, TIPS: TIPS, TIPS_FOOT: TIPS_FOOT, SRC: SRC, QUIZ: QUIZ, QUIZ_ROUNDS: QUIZ_ROUNDS, GAME: GAME, newGame: newGame, gameAct: act, gameView: view,
                THEMES: THEMES, aggregate: aggregate, NICKNAMES: NICKNAMES, DICT: DICT, normalise: normalise, suggestThemes: suggestThemes,
               THEME_IDS: THEMES.map(function (t) { return t.id; }),
               MIN_TOTAL: 1, MIN_PER_THEME: 1, MAX_CHOICES: 3,
