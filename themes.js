@@ -138,7 +138,7 @@
      only which themes clear the threshold and a relative size level (1-5).
      Level 5 is reserved for the most-selected theme(s); equal counts get equal levels. */
   function aggregate(counts, total, minTotal, minPerTheme) {
-    minTotal = minTotal || 5; minPerTheme = minPerTheme || 3;
+    minTotal = minTotal || 2; minPerTheme = minPerTheme || 2;
     if (!total || total < minTotal) return { ready: false, themes: [] };
     var visible = THEMES.filter(function (t) { return (counts[t.id] || 0) >= minPerTheme; })
                         .map(function (t) { return { id: t.id, c: counts[t.id] }; });
@@ -153,7 +153,7 @@
 
   var api = { THEMES: THEMES, aggregate: aggregate, NICKNAMES: NICKNAMES, DICT: DICT, normalise: normalise, suggestThemes: suggestThemes,
               THEME_IDS: THEMES.map(function (t) { return t.id; }),
-              MIN_TOTAL: 5, MIN_PER_THEME: 3, MAX_CHOICES: 3 };
+              MIN_TOTAL: 2, MIN_PER_THEME: 2, MAX_CHOICES: 3 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SAATH = api;
 })(this);
