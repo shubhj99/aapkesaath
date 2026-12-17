@@ -319,7 +319,7 @@
     if (!visible.length) return { ready: false, themes: [] };
     var max = Math.max.apply(null, visible.map(function (v) { return v.c; }));
     var out = visible.map(function (v) {
-      return { id: v.id, level: v.c === max ? 5 : Math.min(4, 1 + Math.floor(4 * v.c / max)) };
+      return { id: v.id, c: v.c, level: v.c === max ? 5 : Math.min(4, 1 + Math.floor(4 * v.c / max)) };
     });
     out.sort(function (a, b) { return b.level - a.level; });
     return { ready: true, themes: out };
@@ -445,77 +445,53 @@
   ];
 
   /* ---------- Game: shared logic (used by the Node server, the Worker and the demo) ---------- */
-  var GAME = { DUR: 20000, ROUNDS: 8, XP_CHECKIN: 10, XP_TIP: 5, XP_RIGHT: 10,
+  var GAME = { ROUNDS: 8, XP_CHECKIN: 10, XP_TIP: 5, XP_RIGHT: 10,
     LEVELS: [0, 60, 150, 300, 500, 800, 1200], NAMES: ['Warming up', 'Opening up', 'Good company', 'Steady circle', 'Strong circle', 'Safe space', 'Safe space+'] };
   var BADGES = [
     { id: 'b1', n: 'First voices', d: '3 check-ins', f: function (x) { return x.total >= 3; } },
     { id: 'b2', n: 'Full room', d: '10 check-ins', f: function (x) { return x.total >= 10; } },
     { id: 'b3', n: 'Tip explorers', d: '10 tips opened', f: function (x) { return x.tips >= 10; } },
-    { id: 'b4', n: 'Quiz crew', d: '15 right answers', f: function (x) { return x.right >= 15; } },
+    { id: 'b4', n: 'Quiz crew', d: '5 right answers', f: function (x) { return x.right >= 5; } },
     { id: 'b5', n: 'Level 3', d: 'Good company', f: function (x) { return x.level >= 2; } }
   ];
-  function newGame() { return { st: 'idle', q: -1, order: [], t0: 0, ans: {}, sc: {}, last: {}, tips: 0, tk: [], right: 0 }; }
+  function newGame() { return { st: 'idle', q: -1, order: [], pick: null, score: 0, tips: 0, tk: [], right: 0 }; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function reveal(g) {
-    if (g.st !== 'open') return;
-    var q = QUIZ[g.order[g.q]]; g.last = {};
-    Object.keys(g.ans).forEach(function (pid) {
-      var a = g.ans[pid], pts = 0;
-      if (a.c === q.a) { pts = 100 + Math.max(0, Math.round(100 * (1 - a.ms / GAME.DUR))); g.right += 1; }
-      g.last[pid] = pts;
-      var s = g.sc[pid] || (g.sc[pid] = { n: a.n || 'Someone', p: 0 }); s.p += pts; if (a.n) s.n = a.n;
-    });
-    g.st = 'reveal';
-  }
-  function tick(g, now) { if (g.st === 'open' && now - g.t0 > GAME.DUR + 1500) reveal(g); }
   var PID_RE = /^[\w-]{8,40}$/;
-  function act(g, a, p, now) {
-    tick(g, now); p = p || {};
-    if (a === 'start') { g.order = shuffle(QUIZ.map(function (_, i) { return i; })).slice(0, GAME.ROUNDS); g.q = 0; g.st = 'open'; g.t0 = now; g.ans = {}; g.sc = {}; g.last = {}; return { ok: true }; }
-    if (a === 'reveal') { reveal(g); return { ok: true }; }
-    if (a === 'next') {
-      if (g.st === 'open') reveal(g);
-      else if (g.st === 'reveal') { if (g.q + 1 < g.order.length) { g.q += 1; g.st = 'open'; g.t0 = now; g.ans = {}; g.last = {}; } else g.st = 'done'; }
+  /* The quiz is played on the projector only: the group decides, the host taps FACT or MYTH on the big screen. */
+  function act(g, a, p) {
+    p = p || {};
+    if (a === 'start') { g.order = shuffle(QUIZ.map(function (_, i) { return i; })).slice(0, GAME.ROUNDS); g.q = 0; g.st = 'open'; g.pick = null; g.score = 0; return { ok: true }; }
+    if (a === 'pick') {
+      if (g.st !== 'open' || typeof p.c !== 'boolean') return { ok: false, error: 'closed' };
+      var q = QUIZ[g.order[g.q]]; g.pick = p.c; g.st = 'reveal';
+      if (p.c === q.a) { g.score += 1; g.right += 1; }
       return { ok: true };
     }
-    if (a === 'end') { g.st = 'idle'; g.q = -1; g.ans = {}; g.last = {}; return { ok: true }; }
-    if (!PID_RE.test(String(p.pid || ''))) return { ok: false, error: 'bad pid' };
+    if (a === 'next') {
+      if (g.st === 'reveal') { if (g.q + 1 < g.order.length) { g.q += 1; g.st = 'open'; g.pick = null; } else g.st = 'done'; }
+      return { ok: true };
+    }
+    if (a === 'end') { g.st = 'idle'; g.q = -1; g.pick = null; return { ok: true }; }
     if (a === 'tip') {
+      if (!PID_RE.test(String(p.pid || ''))) return { ok: false, error: 'bad pid' };
       if (!TIPS[p.theme]) return { ok: false, error: 'bad theme' };
       var k = p.pid + ':' + p.theme;
       if (g.tk.indexOf(k) < 0) { g.tk.push(k); if (g.tk.length > 1500) g.tk.shift(); g.tips += 1; }
       return { ok: true };
     }
-    if (a === 'answer') {
-      if (g.st !== 'open' || typeof p.c !== 'boolean') return { ok: false, error: 'closed' };
-      if (g.ans[p.pid]) return { ok: true, dup: true };
-      if (Object.keys(g.ans).length >= 400) return { ok: false, error: 'full' };
-      g.ans[p.pid] = { c: p.c, ms: Math.max(0, Math.min(GAME.DUR, now - g.t0)), n: cleanText(p.nick, 30) };
-      return { ok: true };
-    }
     return { ok: false, error: 'bad action' };
   }
   function view(g, now, pid, total) {
-    tick(g, now);
-    var right = g.right, xp = (total || 0) * GAME.XP_CHECKIN + g.tips * GAME.XP_TIP + right * GAME.XP_RIGHT;
+    var xp = (total || 0) * GAME.XP_CHECKIN + g.tips * GAME.XP_TIP + g.right * GAME.XP_RIGHT;
     var lv = 0; for (var i = 0; i < GAME.LEVELS.length; i++) if (xp >= GAME.LEVELS[i]) lv = i;
-    var lo = GAME.LEVELS[lv], hi = GAME.LEVELS[lv + 1], ctx = { total: total || 0, tips: g.tips, right: right, level: lv };
+    var lo = GAME.LEVELS[lv], hi = GAME.LEVELS[lv + 1], ctx = { total: total || 0, tips: g.tips, right: g.right, level: lv };
     var out = { st: g.st, xp: xp, level: lv + 1, name: GAME.NAMES[lv], lo: lo, hi: hi || null,
       badges: BADGES.map(function (b) { return { n: b.n, d: b.d, on: b.f(ctx) }; }) };
     if (g.st === 'idle') return out;
-    out.q = g.q + 1; out.of = g.order.length;
+    out.q = g.q + 1; out.of = g.order.length; out.score = g.score;
     var q = QUIZ[g.order[g.q]];
-    if (q) { out.s = q.s; out.th = q.th; }
-    out.answered = Object.keys(g.ans).length;
-    if (g.st === 'open') { out.left = Math.max(0, GAME.DUR - (now - g.t0)); out.mine = pid && g.ans[pid] ? { c: g.ans[pid].c } : null; }
-    if (g.st === 'reveal' && q) {
-      var src = SRC[q.src], ok = 0, vf = 0; Object.keys(g.ans).forEach(function (k) { if (g.ans[k].c === q.a) ok++; if (g.ans[k].c) vf++; });
-      out.rev = { a: q.a, why: q.why, src: src, ok: ok, tot: out.answered, vf: vf, vm: out.answered - vf };
-      out.mine = pid && g.ans[pid] ? { c: g.ans[pid].c, pts: g.last[pid] || 0 } : null;
-    }
-    var rows = Object.keys(g.sc).map(function (k) { return { id: k, n: g.sc[k].n, p: g.sc[k].p }; }).sort(function (a, b) { return b.p - a.p; });
-    out.board = rows.slice(0, 10).map(function (r) { return { n: r.n, p: r.p }; });
-    if (pid) { var ix = rows.findIndex(function (r) { return r.id === pid; }); if (ix >= 0) out.me = { rank: ix + 1, p: rows[ix].p, of: rows.length }; }
+    if (q && g.st !== 'done') { out.s = q.s; out.th = q.th; }
+    if (g.st === 'reveal' && q) out.rev = { a: q.a, pick: g.pick, ok: g.pick === q.a, why: q.why, src: SRC[q.src] };
     return out;
   }
 
