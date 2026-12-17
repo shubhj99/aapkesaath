@@ -137,8 +137,11 @@
   /* Privacy-safe view of the cloud. Never returns counts or totals:
      only which themes clear the threshold and a relative size level (1-5).
      Level 5 is reserved for the most-selected theme(s); equal counts get equal levels. */
+  function cleanText(v, max) {
+    return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028\u2029\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  }
   function aggregate(counts, total, minTotal, minPerTheme) {
-    minTotal = minTotal || 2; minPerTheme = minPerTheme || 2;
+    minTotal = minTotal || 1; minPerTheme = minPerTheme || 1;
     if (!total || total < minTotal) return { ready: false, themes: [] };
     var visible = THEMES.filter(function (t) { return (counts[t.id] || 0) >= minPerTheme; })
                         .map(function (t) { return { id: t.id, c: counts[t.id] }; });
@@ -153,7 +156,8 @@
 
   var api = { THEMES: THEMES, aggregate: aggregate, NICKNAMES: NICKNAMES, DICT: DICT, normalise: normalise, suggestThemes: suggestThemes,
               THEME_IDS: THEMES.map(function (t) { return t.id; }),
-              MIN_TOTAL: 2, MIN_PER_THEME: 2, MAX_CHOICES: 3 };
+              MIN_TOTAL: 1, MIN_PER_THEME: 1, MAX_CHOICES: 3,
+              MAX_NICK: 30, MAX_TEXT: 200, MAX_ENTRIES: 150, SHOW_ENTRIES: 60, cleanText: cleanText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SAATH = api;
 })(this);

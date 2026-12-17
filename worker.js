@@ -8,7 +8,7 @@ import QRCode from './QRCode.js';
 import QRErrorCorrectLevel from './QRErrorCorrectLevel.js';
 import { APP_HTML, THEMES_JS, WHEEL_HTML } from './assets.js';
 
-const MAX_BODY = 2048;
+const MAX_BODY = 4096;
 const TOKEN_RE = /^[\w-]{20,40}$/;
 const SEC = {
   'X-Content-Type-Options': 'nosniff',
@@ -66,7 +66,7 @@ export class Workshop {
 
     if (path === '/cloud') {
       const state = (await st.get('state')) || { total: 0, counts: {} };
-      return json(S.aggregate(state.counts, state.total, S.MIN_TOTAL, S.MIN_PER_THEME));
+      return json(Object.assign(S.aggregate(state.counts, state.total, S.MIN_TOTAL, S.MIN_PER_THEME), { entries: (state.entries || []).slice(-S.SHOW_ENTRIES).reverse() }));
     }
     if (path === '/submit' && request.method === 'POST') {
       const raw = await request.text();
@@ -82,6 +82,8 @@ export class Workshop {
       const state = (await st.get('state')) || { total: 0, counts: {} };
       state.total += 1;
       for (const t of themes) state.counts[t] = (state.counts[t] || 0) + 1;
+      const n = S.cleanText(body.nickname, S.MAX_NICK), tx = S.cleanText(body.text, S.MAX_TEXT);
+      if (tx || themes.length) { state.entries = state.entries || []; state.entries.push({ n: n || 'Someone', t: tx, th: themes }); if (state.entries.length > S.MAX_ENTRIES) state.entries.shift(); }
       await st.put({ [key]: 1, state });                              // one atomic write
       return json({ ok: true, duplicate: false });
     }
